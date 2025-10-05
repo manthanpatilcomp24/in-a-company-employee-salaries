@@ -1,0 +1,46 @@
+# List of employee salaries (example data)
+salaries = [45000.50, 60000.75, 52000.25, 75000.00, 58000.60, 90000.10, 67000.80, 88000.45]
+
+# a) Selection Sort
+def selection_sort(sal_list):
+    n = len(sal_list)
+    for i in range(n):
+        min_index = i
+        for j in range(i + 1, n):
+            if sal_list[j] < sal_list[min_index]:
+                min_index = j
+        # Swap
+        sal_list[i], sal_list[min_index] = sal_list[min_index], sal_list[i]
+    return sal_list
+
+# b) Bubble Sort
+def bubble_sort(sal_list):
+    n = len(sal_list)
+    for i in range(n - 1):
+        for j in range(n - i - 1):
+            if sal_list[j] > sal_list[j + 1]:
+                # Swap
+                sal_list[j], sal_list[j + 1] = sal_list[j + 1], sal_list[j]
+    return sal_list
+
+# Make copies of the salary list for both sorting methods
+salaries_selection = salaries.copy()
+salaries_bubble = salaries.copy()
+
+# Perform sorting
+selection_sorted = selection_sort(salaries_selection)
+bubble_sorted = bubble_sort(salaries_bubble)
+
+# Display results
+print("\nSalaries sorted using Selection Sort (Ascending):")
+print(selection_sorted)
+
+print("\nSalaries sorted using Bubble Sort (Ascending):")
+print(bubble_sorted)
+
+# Display top 5 highest salaries
+print("\nTop 5 Highest Salaries in the Company:")
+# Using sorted list (same result for both)
+top_5 = sorted(salaries)[-5:][::-1]  # Reverse to show highest first
+for i, sal in enumerate(top_5, start=1):
+    print(f"{i}. ₹{sal:.2f}")
